@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Google Drive
+*.gdoc
+*.gsheet
+*.gslides
+
+# Editor
+.vscode/
+.idea/
+
+# Docs (large binary files — keep in Drive)
+*.docx

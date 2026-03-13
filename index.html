@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Xube — White-Label IoT Platform for Software Agencies</title>
+  <meta name="description" content="A complete white-label IoT hardware platform for software agencies. Your clients get tailored sensor solutions. You keep the margin."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ── SVG Filter Defs (line-boil effect) ──────────────── -->
+  <svg id="svg-defs" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <filter id="line-boil" x="-10%" y="-200%" width="120%" height="500%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="3" result="noise">
+          <animate attributeName="seed" values="0;12;0" dur="0.35s" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8"
+          xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ── Loader ──────────────────────────────────────────── -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-brand">XUBE</div>
+      <div class="loader-track">
+        <div id="loader-bar"></div>
+      </div>
+      <div id="loader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- ── Fixed visual layers ─────────────────────────────── -->
+
+  <!-- Canvas: scroll-scrubbed device animation -->
+  <div id="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- Dark overlay: dims background for stats section -->
+  <div id="dark-overlay"></div>
+
+  <!-- Marquee: oversized scroll-driven text -->
+  <div id="marquee">
+    <div class="marquee-text">XUBE &middot; INDUSTRIAL IoT &middot; WHITE-LABEL HARDWARE &middot; EDGE COMPUTE &middot; XUBE &middot; INDUSTRIAL IoT &middot; WHITE-LABEL HARDWARE &middot; EDGE COMPUTE &middot;&nbsp;</div>
+  </div>
+
+  <!-- Canvas text overlays (Acts 02-04) -->
+  <div class="canvas-overlay align-left" id="overlay-02">
+    <span class="section-label">002 / PRODUCT</span>
+    <h2 class="overlay-heading">Meet the<br>Xube Device</h2>
+    <p class="overlay-body">A ruggedised, multi-sensor IoT platform built for the field. Cellular, edge compute, and swappable modules — production-ready from day one.</p>
+  </div>
+
+  <div class="canvas-overlay align-right" id="overlay-03">
+    <span class="section-label">003 / ENGINEERING</span>
+    <h2 class="overlay-heading">9-Layer PCB.<br>IP-Rated Enclosure.</h2>
+    <p class="overlay-body">Every component engineered for harsh environments — industrial-grade hardware your software agency never has to build.</p>
+  </div>
+
+  <div class="canvas-overlay align-left" id="overlay-04">
+    <span class="section-label">004 / MODULAR</span>
+    <h2 class="overlay-heading">One Device.<br>Any Use Case.</h2>
+    <p class="overlay-body">Swap the Planet PCB to change the sensor stack. No firmware rewrites, no hardware redesign. Ship your clients' solutions faster.</p>
+  </div>
+
+  <!-- ── Fixed Navigation ─────────────────────────────────── -->
+
+  <header id="site-header">
+    <div class="header-inner">
+      <a href="#" class="header-logo">XUBE</a>
+      <nav class="header-nav">
+        <a href="#s-engineering">Product</a>
+        <a href="#s-usecases">Use Cases</a>
+        <a href="#s-cta">Partner</a>
+      </nav>
+      <a href="#s-cta" class="header-cta">Become a Partner</a>
+    </div>
+  </header>
+
+  <nav id="dot-nav" aria-label="Section navigation">
+    <button class="dot active" data-act="0" data-target="hero" aria-label="Hero">
+      <span class="dot-label">Hero</span>
+    </button>
+    <button class="dot" data-act="1" data-target="canvas-zone" aria-label="Product">
+      <span class="dot-label">Product</span>
+    </button>
+    <button class="dot" data-act="2" data-target="s-engineering" aria-label="Engineering">
+      <span class="dot-label">Engineering</span>
+    </button>
+    <button class="dot" data-act="3" data-target="s-modular" aria-label="Modular">
+      <span class="dot-label">Modular</span>
+    </button>
+    <button class="dot" data-act="4" data-target="s-whitelabel" aria-label="White Label">
+      <span class="dot-label">White Label</span>
+    </button>
+    <button class="dot" data-act="5" data-target="s-stats" aria-label="Stats">
+      <span class="dot-label">Stats</span>
+    </button>
+    <button class="dot" data-act="6" data-target="s-usecases" aria-label="Use Cases">
+      <span class="dot-label">Use Cases</span>
+    </button>
+    <button class="dot" data-act="7" data-target="s-connectivity" aria-label="Connectivity">
+      <span class="dot-label">Connectivity</span>
+    </button>
+    <button class="dot" data-act="8" data-target="s-roadmap" aria-label="Roadmap">
+      <span class="dot-label">Roadmap</span>
+    </button>
+    <button class="dot" data-act="9" data-target="s-cta" aria-label="Get Started">
+      <span class="dot-label">Get Started</span>
+    </button>
+  </nav>
+
+  <!-- ── Page Content ─────────────────────────────────────── -->
+
+  <!-- Act 01: Hero -->
+  <section id="hero">
+    <div class="hero-inner">
+      <span class="section-label hero-label">001 / IoT HARDWARE PLATFORM</span>
+      <h1 class="hero-heading">
+        <span class="word-wrap"><span class="word-inner">Build IoT</span></span>
+        <span class="word-wrap"><span class="word-inner">Products.</span></span>
+        <span class="word-wrap"><span class="word-inner">Without the</span></span>
+        <span class="word-wrap"><span class="word-inner">Hardware.</span></span>
+      </h1>
+      <p class="hero-tagline">A white-label IoT platform for software agencies. Your clients get tailored sensor solutions. You keep the margin.</p>
+      <div class="hero-ctas">
+        <a href="#s-cta" class="btn btn-primary">Become a Partner</a>
+        <a href="#canvas-zone" class="btn btn-ghost">See the Device</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span class="scroll-label">Scroll</span>
+      <div class="scroll-line"><div class="scroll-dot"></div></div>
+    </div>
+  </section>
+
+  <!-- Canvas Zone: scroll trigger area for device animation -->
+  <div id="canvas-zone"></div>
+
+  <!-- Act 03: Exploded View (pinned by GSAP) -->
+  <section id="s-engineering" class="blueprint-section">
+    <div class="eng-header">
+      <span class="section-label">003 / ENGINEERING</span>
+      <h2 class="section-heading">Industrial-Grade Precision.<br>Inside and Out.</h2>
+    </div>
+    <div class="eng-grid">
+
+      <!-- Left: component labels -->
+      <div class="eng-labels">
+        <div class="label-row" data-comp="0">
+          <span class="label-text">Rugged Top Enclosure</span>
+          <div class="label-connector"><div class="connector-line"></div></div>
+        </div>
+        <div class="label-row" data-comp="1">
+          <span class="label-text">Clear Silicone IP Gasket</span>
+          <div class="label-connector"><div class="connector-line"></div></div>
+        </div>
+        <div class="label-row" data-comp="2">
+          <span class="label-text">Power Management PCB</span>
+          <div class="label-connector"><div class="connector-line"></div></div>
+        </div>
+        <div class="label-row" data-comp="3">
+          <span class="label-text">Cellular Module PCB</span>
+          <div class="label-connector"><div class="connector-line"></div></div>
+        </div>
+        <div class="label-row" data-comp="4">
+          <span class="label-text">Sun PCB — Main Compute</span>
+          <div class="label-connector"><div class="connector-line"></div></div>
+        </div>
+        <div class="label-row" data-comp="5">
+          <span class="label-text">Planet PCB — Sensor I/O</span>
+          <div class="label-connector"><div class="connector-line"></div></div>
+        </div>
+        <div class="label-row" data-comp="6">
+          <span class="label-text">Armoured Cellular Antenna</span>
+          <div class="label-connector"><div class="connector-line"></div></div>
+        </div>
+        <div class="label-row" data-comp="7">
+          <span class="label-text">Lithium-Ion Battery</span>
+          <div class="label-connector"><div class="connector-line"></div></div>
+        </div>
+      </div>
+
+      <!-- Centre: device exploded image -->
+      <div class="eng-device">
+        <img src="Images/Xube Device - no background.png"
+             alt="Xube device exploded view"
+             id="eng-device-img"/>
+      </div>
+
+      <!-- Right: active component detail -->
+      <div class="eng-detail">
+        <div class="eng-detail-inner">
+          <span class="eng-step" id="eng-step-counter">01 / 08</span>
+          <div class="eng-accent-line"></div>
+          <h3 class="feat-name" id="feat-name">Rugged Top Enclosure</h3>
+          <p class="feat-desc" id="feat-desc">IP-rated enclosure built for harsh environments — impact, dust, and moisture resistant for extended field deployment.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Act 04: Modular System -->
+  <section id="s-modular" class="blueprint-section" data-animation="scale-up">
+    <div class="section-inner">
+      <span class="section-label">004 / MODULAR SYSTEM</span>
+      <h2 class="section-heading">One Core.<br>Infinite Configurations.</h2>
+      <p class="section-body">The Sun PCB is your always-on compute core. Swap the Planet PCB to change the entire sensor stack — environmental, structural, agricultural, or fully custom.</p>
+      <div class="module-pills">
+        <span>LTE-M</span>
+        <span>NB-IoT</span>
+        <span>BLE 5.0</span>
+        <span>LoRa</span>
+        <span>WiFi 6</span>
+        <span>+ Custom Sensors</span>
+      </div>
+    </div>
+    <div class="module-orbit">
+      <div class="orbit-ring orbit-outer"></div>
+      <div class="orbit-ring orbit-inner"></div>
+      <div class="orbit-core">
+        <span>SUN</span>
+        <span class="orbit-core-sub">COMPUTE</span>
+      </div>
+      <div class="orbit-planets">
+        <div class="planet-pill" style="--angle:0deg">LTE-M</div>
+        <div class="planet-pill" style="--angle:60deg">NB-IoT</div>
+        <div class="planet-pill" style="--angle:120deg">BLE 5.0</div>
+        <div class="planet-pill" style="--angle:180deg">LoRa</div>
+        <div class="planet-pill" style="--angle:240deg">WiFi 6</div>
+        <div class="planet-pill" style="--angle:300deg">+ Custom</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 05: White Label -->
+  <section id="s-whitelabel" class="blueprint-section" data-animation="slide-right">
+    <div class="bp-layout-split">
+      <div class="bp-device-float">
+        <img src="Images/xube-device-hero.png" alt="Xube assembled device"/>
+      </div>
+      <div class="section-inner">
+        <span class="section-label">005 / WHITE LABEL</span>
+        <h2 class="section-heading">Your Brand.<br>Zero Hardware Cost.</h2>
+        <p class="section-body">Xube handles manufacturing, compliance, and logistics. You brand it, sell it, and support it — with our engineering team behind you.</p>
+        <ul class="feature-list">
+          <li>Custom enclosure branding &amp; colour options</li>
+          <li>Your firmware running on our hardware platform</li>
+          <li>Full CE / FCC compliance included</li>
+          <li>Volume pricing from first production order</li>
+          <li>Dedicated partner engineering support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 06: Stats -->
+  <section id="s-stats" class="blueprint-section" data-animation="stagger-up">
+    <span class="section-label">006 / BY THE NUMBERS</span>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-number-wrap">
+          <span class="stat-number" data-value="9" data-decimals="0">0</span>
+        </div>
+        <span class="stat-unit">layers</span>
+        <span class="stat-label">PCB Stack</span>
+      </div>
+      <div class="stat">
+        <div class="stat-number-wrap">
+          <span class="stat-number" data-value="30" data-decimals="0">0</span>
+        </div>
+        <span class="stat-unit">days</span>
+        <span class="stat-label">Time to Deploy</span>
+      </div>
+      <div class="stat">
+        <div class="stat-number-wrap">
+          <span class="stat-number" data-value="5" data-decimals="0">0</span>
+          <span class="stat-plus">+</span>
+        </div>
+        <span class="stat-unit">configs</span>
+        <span class="stat-label">Sensor Zones</span>
+      </div>
+      <div class="stat">
+        <div class="stat-number-wrap">
+          <span class="stat-number" data-value="100" data-decimals="0">0</span>
+          <span class="stat-plus">%</span>
+        </div>
+        <span class="stat-unit">&nbsp;</span>
+        <span class="stat-label">White Label</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 07: Use Cases -->
+  <section id="s-usecases" class="blueprint-section" data-animation="stagger-up">
+    <div class="section-inner">
+      <span class="section-label">007 / USE CASES</span>
+      <h2 class="section-heading">Built for the Industries<br>Your Clients Serve.</h2>
+    </div>
+    <ul class="use-case-list">
+      <li>
+        <span class="uc-number">01</span>
+        <div>
+          <strong>Environmental Monitoring</strong>
+          <p>Air quality, temperature, humidity and particulate sensing for smart cities and compliance reporting.</p>
+        </div>
+      </li>
+      <li>
+        <span class="uc-number">02</span>
+        <div>
+          <strong>Asset Tracking &amp; Logistics</strong>
+          <p>Real-time location, shock, and condition monitoring across supply chains and rental fleets.</p>
+        </div>
+      </li>
+      <li>
+        <span class="uc-number">03</span>
+        <div>
+          <strong>Structural Health Monitoring</strong>
+          <p>Vibration, tilt, and strain sensing on infrastructure, bridges, and industrial equipment.</p>
+        </div>
+      </li>
+      <li>
+        <span class="uc-number">04</span>
+        <div>
+          <strong>Agricultural IoT</strong>
+          <p>Soil moisture, weather station data and irrigation control for precision farming deployments.</p>
+        </div>
+      </li>
+      <li>
+        <span class="uc-number">05</span>
+        <div>
+          <strong>Smart Buildings &amp; Facilities</strong>
+          <p>Energy metering, occupancy sensing, and HVAC monitoring for building management systems.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Act 08: Connectivity -->
+  <section id="s-connectivity" class="blueprint-section" data-animation="slide-left">
+    <div class="conn-layout">
+      <div class="section-inner">
+        <span class="section-label">008 / CONNECTIVITY</span>
+        <h2 class="section-heading">Connected Anywhere.<br>Always On.</h2>
+        <p class="section-body">Multi-band LTE-M and NB-IoT global coverage with BLE 5.0, LoRa, and WiFi 6 options. One device, any network environment.</p>
+        <div class="protocol-pills">
+          <span>LTE-M</span>
+          <span>NB-IoT</span>
+          <span>BLE 5.0</span>
+          <span>LoRa</span>
+          <span>WiFi 6</span>
+        </div>
+      </div>
+      <div class="network-svg">
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="150" cy="150" r="18" fill="#2563EB" opacity="0.9"/>
+          <circle cx="150" cy="150" r="18" fill="none" stroke="#2563EB" stroke-width="1.5">
+            <animate attributeName="r" values="18;38;18" dur="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.8;0;0.8" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="150" cy="150" r="18" fill="none" stroke="#2563EB" stroke-width="1">
+            <animate attributeName="r" values="18;55;18" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0;0.5" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="150" cy="55"  r="9" fill="#1E293B" stroke="#2563EB" stroke-width="1.5"/>
+          <circle cx="235" cy="100" r="9" fill="#1E293B" stroke="#2563EB" stroke-width="1.5"/>
+          <circle cx="235" cy="200" r="9" fill="#1E293B" stroke="#2563EB" stroke-width="1.5"/>
+          <circle cx="150" cy="245" r="9" fill="#1E293B" stroke="#2563EB" stroke-width="1.5"/>
+          <circle cx="65"  cy="200" r="9" fill="#1E293B" stroke="#2563EB" stroke-width="1.5"/>
+          <circle cx="65"  cy="100" r="9" fill="#1E293B" stroke="#2563EB" stroke-width="1.5"/>
+          <line x1="150" y1="132" x2="150" y2="64"  stroke="#2563EB" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+          <line x1="164" y1="138" x2="226" y2="109" stroke="#2563EB" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+          <line x1="164" y1="162" x2="226" y2="191" stroke="#2563EB" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+          <line x1="150" y1="168" x2="150" y2="236" stroke="#2563EB" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+          <line x1="136" y1="162" x2="74"  y2="191" stroke="#2563EB" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+          <line x1="136" y1="138" x2="74"  y2="109" stroke="#2563EB" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+          <text x="150" y="45"  text-anchor="middle" fill="#64748B" font-size="9" font-family="'JetBrains Mono',monospace">LTE-M</text>
+          <text x="250" y="98"  text-anchor="start"  fill="#64748B" font-size="9" font-family="'JetBrains Mono',monospace">NB-IoT</text>
+          <text x="250" y="203" text-anchor="start"  fill="#64748B" font-size="9" font-family="'JetBrains Mono',monospace">BLE</text>
+          <text x="150" y="265" text-anchor="middle" fill="#64748B" font-size="9" font-family="'JetBrains Mono',monospace">LoRa</text>
+          <text x="50"  y="203" text-anchor="end"    fill="#64748B" font-size="9" font-family="'JetBrains Mono',monospace">WiFi 6</text>
+          <text x="50"  y="98"  text-anchor="end"    fill="#64748B" font-size="9" font-family="'JetBrains Mono',monospace">Custom</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 09: 30-Day MAP -->
+  <section id="s-roadmap" class="blueprint-section" data-animation="clip-reveal">
+    <div class="section-inner">
+      <span class="section-label">009 / 30-DAY MAP</span>
+      <h2 class="section-heading">From Signed to Shipped<br>in 30 Days.</h2>
+      <p class="section-body">Our structured onboarding programme gets your first Xube-powered product live — with full support at every step.</p>
+    </div>
+    <div class="timeline-wrap">
+      <div class="timeline-track">
+        <div id="timeline-progress"></div>
+      </div>
+      <div class="timeline-steps">
+        <div class="timeline-step">
+          <div class="step-dot"></div>
+          <span class="step-week">Week 1</span>
+          <span class="step-title">Partner Onboarding</span>
+          <span class="step-desc">Device spec, use case alignment, platform access and API credentials.</span>
+        </div>
+        <div class="timeline-step">
+          <div class="step-dot"></div>
+          <span class="step-week">Week 2</span>
+          <span class="step-title">Firmware &amp; Config</span>
+          <span class="step-desc">Sensor configuration, firmware setup, data pipeline and cloud integration.</span>
+        </div>
+        <div class="timeline-step">
+          <div class="step-dot"></div>
+          <span class="step-week">Week 3</span>
+          <span class="step-title">Field Testing</span>
+          <span class="step-desc">On-site validation, edge case coverage, performance tuning and sign-off.</span>
+        </div>
+        <div class="timeline-step">
+          <div class="step-dot"></div>
+          <span class="step-week">Week 4</span>
+          <span class="step-title">Deploy &amp; Go Live</span>
+          <span class="step-desc">Production deployment, client handover and ongoing partner support begins.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 10: CTA -->
+  <section id="s-cta" class="section-cta" data-animation="fade-up">
+    <div class="cta-inner">
+      <span class="section-label">010 / GET STARTED</span>
+      <h2 class="cta-heading">Ready to Build<br>IoT Products?</h2>
+      <p class="cta-body">Join software agencies already using Xube to deliver IoT solutions in weeks, not months. No hardware expertise required.</p>
+      <div class="cta-buttons">
+        <a href="mailto:partner@xube.io" class="btn btn-primary btn-large">Become a Partner</a>
+        <a href="mailto:hello@xube.io"   class="btn btn-ghost  btn-large">Book a Demo</a>
+      </div>
+      <p class="cta-footer">No upfront costs &nbsp;&middot;&nbsp; No hardware expertise needed &nbsp;&middot;&nbsp; Full white-label support</p>
+    </div>
+  </section>
+
+  <!-- ── Scripts ─────────────────────────────────────────── -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
